@@ -1,33 +1,51 @@
-# AI-Assisted Property Content Workflow
+# Instagram Content Agent
 
-**AI automation prototype · Python, Anthropic API, Pillow**
+**AI automation · Python, TypeScript, Cloudflare Workers, Claude, Instagram Graph API**
+
+[Showcase repository](https://github.com/DadoCode/instagram-content-agent) · [Back to DadoCode](https://github.com/DadoCode)
 
 ## The problem
 
-Generating repeated marketing content for a multi-property portfolio can lead to duplication, inconsistent tone and unsupported claims about individual properties.
+Producing a steady stream of marketing content for a business invites three failures: repeated topics, inconsistent quality, and unsupported claims.
 
-## Prototype capabilities
+## What it does
 
-I developed a pipeline that organises property facts, content history and available media to prepare weekly plans and content assets:
+An agent runs every week. It plans the posts, takes its facts only from recorded sources, renders the designs, measures every slide for visual problems, and delivers drafts to a private review app. A person approves. Approved posts are published on schedule.
 
-1. Plan topics and formats while accounting for recent content
-2. Generate draft copy with an AI model
-3. Validate property-specific claims against structured facts
-4. Select suitable images and formats
-5. Prepare visual assets and captions for review
+```mermaid
+flowchart LR
+    A["Weekly AI agent"] --> B["Plan and research"]
+    B --> C["Design and render"]
+    C --> D["Automatic visual inspection"]
+    D -->|passes| E[("Review studio")]
+    D -->|fails| F["Repair or hold back"]
+    F --> C
+    E --> G{"Owner decision"}
+    G -->|approve and schedule| H["Publisher"]
+    G -->|request changes| C
+    G -->|reject| I["Archived"]
+    H --> J["Instagram Graph API"]
+```
 
-The workflow includes deterministic fallback behaviour and automated checks. AI-generated suggestions are not accepted unconditionally.
+## Sample output
 
-## Important design principle
+![Myth or fact carousel](https://raw.githubusercontent.com/DadoCode/instagram-content-agent/main/images/carousel-myth-or-fact.png)
 
-**Generative AI proposes; structured rules validate.**
+![Review studio](https://raw.githubusercontent.com/DadoCode/instagram-content-agent/main/images/studio-review-and-approve.png)
 
-This is especially important for factual property claims: a model should not invent amenities, capacity or location details simply to improve marketing copy.
+## Design principle
+
+**Generative AI proposes; structured rules validate; a person decides.**
+
+- Every number, date and rule must trace to a recorded source. A claim that cannot be verified blocks approval.
+- Quality is measured on the rendered pixels, not assumed from the code that produced them.
+- The agent can only deliver drafts. It cannot approve or publish.
+- Approval is tied to an exact version, and every action is logged.
 
 ## Current status
 
-Active prototype. Not a public subscription product, not an autonomous publishing service, and not presented as a completed client-ready platform.
+In production, running weekly against a real Instagram Business account. Publishing is always human-approved. It is not an autonomous publishing service.
 
 ## Disclosure
 
-This case study intentionally describes behaviour and architecture without publishing the private implementation, production media, credentials or business-specific details. Synthetic examples can be added as a visual demo after ownership and asset rights are checked.
+This case study describes behaviour and architecture without publishing the private implementation, credentials or any client data. The samples above use a placeholder brand.

@@ -13,9 +13,8 @@ I build practical systems that turn fragmented documents, datasets and workflows
 | **[Property Analytics Dashboard](showcases/property-analytics.md)** | Full-stack property operations, financial KPIs, bookings, expenses, document extraction and reporting. Public demo uses entirely synthetic data. | [Live demo](https://fernhill-property-dashboard.onrender.com) · [Case study](showcases/property-analytics.md) |
 | **[Tenancy Contract Generator](showcases/document-automation.md)** | Validated document automation: structured input, Word generation and detection of missing required fields. | [Case study](showcases/document-automation.md) |
 | **Business Website** | Responsive property website, enquiry forms, accessibility and SEO. Fictional portfolio version of delivered work. | [Live demo](https://dadocode.github.io/business-website/) · [Project](https://github.com/DadoCode/business-website) |
+| **[Instagram Content Agent](https://github.com/DadoCode/instagram-content-agent)** | An autonomous weekly content studio: AI planning, automated visual quality checks, a human-approval review app and scheduled publishing. In production. | [Showcase](https://github.com/DadoCode/instagram-content-agent) · [Case study](showcases/ai-content-workflow.md) |
 | **SQL Data Warehouse** | ETL, dimensional modelling and data-quality checks, developed as a guided learning project. | [Source](https://github.com/DadoCode/sql-data-warehouse-project) |
-
-**[AI Content Workflow](showcases/ai-content-workflow.md)** — Private prototype case study covering planning, validation and asset generation.
 
 ## Engineering, scientific computing & machine learning
 
